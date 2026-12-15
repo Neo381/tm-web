@@ -28,10 +28,8 @@ export const COMPANY_INFO = {
   englishName: "TM LLC — Total Event Management",
   postalCode: "〒010-0962",
   address: "秋田県秋田市八橋大畑2-8-3",
-  tel: "018-864-3032",
-  telHref: "tel:0188643032",
-  mobile: "090-2604-9038",
-  mobileHref: "tel:09026049038",
+  phone: "090-2604-9038",
+  phoneHref: "tel:09026049038",
   email: "gtm.tamura@gmail.com",
   emailHref: "mailto:gtm.tamura@gmail.com",
   coverage: "秋田県内全域（近隣エリアのご相談も可）",
@@ -78,20 +76,6 @@ export const SERVICES: ServiceItem[] = [
     imageAlt: "青い照明が降り注ぐ大型イベント会場のステージ全体とオペレーションブース",
   },
   {
-    id: "audio-lighting",
-    title: "音響設備・映像照明設備",
-    shortScope: "PA音響・舞台照明・映像送出",
-    description:
-      "会場の広さや反響特性に最適化した音響設計と、演目の空気を引き立てる照明・映像演出を行います。ライブステージの迫力ある音づくりから、式典での明瞭なスピーチ拡声まで的確にオペレートします。",
-    capabilities: [
-      "屋内外PA音響システムの設計・設営・オペレーション",
-      "ステージ照明・ムービングライトの演出制御",
-      "大型スクリーン・プロジェクター・映像スイッチャー運用",
-    ],
-    image: "/images/lighting-console.webp",
-    imageAlt: "照明コンソールを操作しステージのライティングを制御するテクニシャン",
-  },
-  {
     id: "staging",
     title: "会場設営・撤去・備品レンタル",
     shortScope: "テント・ステージ・会場備品",
@@ -104,6 +88,20 @@ export const SERVICES: ServiceItem[] = [
     ],
     image: "/images/rigging-gear.webp",
     imageAlt: "舞台裏に整然と組まれた照明灯体、ケーブル、金属スタンドなどの現場機材",
+  },
+  {
+    id: "audio-lighting",
+    title: "音響設備・映像照明設備",
+    shortScope: "PA音響・舞台照明・映像送出",
+    description:
+      "会場の広さや反響特性に最適化した音響設計と、演目の空気を引き立てる照明・映像演出を行います。ライブステージの迫力ある音づくりから、式典での明瞭なスピーチ拡声まで的確にオペレートします。",
+    capabilities: [
+      "屋内外PA音響システムの設計・設営・オペレーション",
+      "ステージ照明・ムービングライトの演出制御",
+      "大型スクリーン・プロジェクター・映像スイッチャー運用",
+    ],
+    image: "/images/lighting-console.webp",
+    imageAlt: "照明コンソールを操作しステージのライティングを制御するテクニシャン",
   },
   {
     id: "casting",

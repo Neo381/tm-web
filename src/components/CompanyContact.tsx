@@ -127,26 +127,14 @@ export function CompanyContact() {
                 </dd>
               </div>
               <div className="grid grid-cols-1 gap-1 py-4 sm:grid-cols-[7.5rem_minmax(0,1fr)] sm:gap-4">
-                <dt className="font-medium text-ink-muted">代表電話</dt>
+                <dt className="font-medium text-ink-muted">電話番号</dt>
                 <dd>
                   <a
-                    href={COMPANY_INFO.telHref}
+                    href={COMPANY_INFO.phoneHref}
                     className="font-num link-underline inline-flex items-center gap-1.5 font-medium text-navy"
                   >
                     <Phone className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-                    <span>{COMPANY_INFO.tel}</span>
-                  </a>
-                </dd>
-              </div>
-              <div className="grid grid-cols-1 gap-1 py-4 sm:grid-cols-[7.5rem_minmax(0,1fr)] sm:gap-4">
-                <dt className="font-medium text-ink-muted">直通携帯</dt>
-                <dd>
-                  <a
-                    href={COMPANY_INFO.mobileHref}
-                    className="font-num link-underline inline-flex items-center gap-1.5 font-medium text-navy"
-                  >
-                    <Phone className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-                    <span>{COMPANY_INFO.mobile}</span>
+                    <span>{COMPANY_INFO.phone}</span>
                   </a>
                 </dd>
               </div>

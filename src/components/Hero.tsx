@@ -176,12 +176,12 @@ export function Hero() {
           <div className="mt-5 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-[0.875rem] text-on-navy-muted">
             <span>拠点：{COMPANY_INFO.address}</span>
             <span>
-              代表電話：
+              お電話：
               <a
-                href={COMPANY_INFO.telHref}
+                href={COMPANY_INFO.phoneHref}
                 className="font-num text-on-navy underline decoration-line-navy underline-offset-4 transition-colors duration-150 hover:text-white"
               >
-                {COMPANY_INFO.tel}
+                {COMPANY_INFO.phone}
               </a>
             </span>
           </div>

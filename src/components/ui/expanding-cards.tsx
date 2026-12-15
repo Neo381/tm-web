@@ -18,13 +18,25 @@ export interface ExpandingCardItem {
 interface ExpandingCardsProps {
   items: ExpandingCardItem[];
   defaultActiveIndex?: number;
+  activeIndex?: number;
+  onActiveIndexChange?: (index: number) => void;
 }
 
 export function ExpandingCards({
   items,
   defaultActiveIndex = 0,
+  activeIndex: controlledIndex,
+  onActiveIndexChange,
 }: ExpandingCardsProps) {
-  const [activeIndex, setActiveIndex] = useState<number>(defaultActiveIndex);
+  const [internalIndex, setInternalIndex] = useState<number>(defaultActiveIndex);
+  const activeIndex = controlledIndex ?? internalIndex;
+
+  const setActiveIndex = (nextIndex: number) => {
+    if (controlledIndex === undefined) {
+      setInternalIndex(nextIndex);
+    }
+    onActiveIndexChange?.(nextIndex);
+  };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLElement>, index: number) => {
     let nextIndex: number | null = null;

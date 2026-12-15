@@ -32,18 +32,10 @@ export function Footer() {
               <p className="mt-1">
                 電話：
                 <a
-                  href={COMPANY_INFO.telHref}
+                  href={COMPANY_INFO.phoneHref}
                   className="font-num text-on-navy underline decoration-line-navy underline-offset-4 transition-colors duration-150 hover:text-white"
                 >
-                  {COMPANY_INFO.tel}
-                </a>
-                <span className="mx-2 text-line-navy">/</span>
-                携帯：
-                <a
-                  href={COMPANY_INFO.mobileHref}
-                  className="font-num text-on-navy underline decoration-line-navy underline-offset-4 transition-colors duration-150 hover:text-white"
-                >
-                  {COMPANY_INFO.mobile}
+                  {COMPANY_INFO.phone}
                 </a>
               </p>
             </address>
