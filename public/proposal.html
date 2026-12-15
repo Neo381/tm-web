@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>合同会社ティーエム様 ホームページ公開に向けたお打ち合わせシート</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --canvas: #f5f7fb;
+      --paper: #ffffff;
+      --subtle: #eff3f9;
+      --navy: #0b1f3a;
+      --navy-soft: #14325c;
+      --accent: #0b43a8;
+      --accent-soft: #e8f0fc;
+      --ink: #0f1b2d;
+      --ink-secondary: #3b4b63;
+      --ink-muted: #5a6b82;
+      --line: #d6dfec;
+      --line-strong: #b6c4d8;
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--canvas);
+      color: var(--ink);
+      font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      font-size: 15px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Floating toolbar (hidden on print) */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 31, 58, 0.96);
+      color: #f5f8fc;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      backdrop-filter: blur(8px);
+    }
+
+    .toolbar-note {
+      font-size: 13px;
+      color: #c8d8ed;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 8px 16px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+
+    .btn-primary {
+      background: #ffffff;
+      color: var(--navy);
+    }
+
+    .btn-primary:hover {
+      background: #e3eeff;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: #dce8f8;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Main sheet */
+    .sheet {
+      max-width: 880px;
+      margin: 28px auto 56px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      box-shadow: 0 18px 42px -18px rgba(11, 31, 58, 0.12);
+      overflow: hidden;
+    }
+
+    /* Header banner */
+    .doc-header {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 32px 40px 28px;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .doc-header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .logo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: #ffffff;
+      padding: 8px 14px;
+      border-radius: 6px;
+    }
+
+    .logo-badge img {
+      height: 30px;
+      width: auto;
+      display: block;
+    }
+
+    .doc-date {
+      font-size: 13px;
+      color: #c2d4ea;
+    }
+
+    .doc-title {
+      margin: 22px 0 0;
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.32;
+      letter-spacing: -0.015em;
+    }
+
+    .doc-subtitle {
+      margin: 10px 0 0;
+      font-size: 14.5px;
+      color: #d4e2f3;
+      line-height: 1.75;
+    }
+
+    /* Content body */
+    .doc-body {
+      padding: 32px 40px 44px;
+    }
+
+    .intro-box {
+      background: var(--subtle);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+    }
+
+    .intro-box strong {
+      color: var(--navy);
+    }
+
+    /* Flow steps */
+    .section-block {
+      margin-top: 32px;
+      break-inside: avoid;
+    }
+
+    .section-heading {
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--navy);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .flow-item {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px 11px;
+      background: var(--paper);
+    }
+
+    .flow-item.is-current {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .flow-num {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--navy);
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+
+    .flow-item.is-current .flow-num {
+      background: var(--accent);
+    }
+
+    .flow-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.4;
+    }
+
+    .flow-desc {
+      margin-top: 4px;
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    /* Question cards */
+    .q-card {
+      margin-top: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      background: var(--paper);
+      break-inside: avoid;
+    }
+
+    .q-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .q-badge {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 4px;
+    }
+
+    .q-title {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.45;
+    }
+
+    .q-rule {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--accent);
+      margin-left: 4px;
+    }
+
+    .q-note {
+      margin: -4px 0 12px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    /* Options */
+    .option-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .option-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .option {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fbfcfe;
+      cursor: pointer;
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+
+    .option:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .option input[type="checkbox"],
+    .option input[type="radio"] {
+      margin-top: 4px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .option-text {
+      font-size: 14px;
+      color: var(--ink);
+      line-height: 1.6;
+      flex: 1;
+    }
+
+    .option-text strong {
+      color: var(--navy);
+    }
+
+    .option-sub {
+      display: block;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .inline-input {
+      border: none;
+      border-bottom: 1px solid var(--line-strong);
+      background: transparent;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--ink);
+      padding: 2px 6px;
+      min-width: 180px;
+      max-width: 100%;
+    }
+
+    .inline-input:focus {
+      outline: none;
+      border-bottom: 2px solid var(--accent);
+    }
+
+    /* Domain candidates */
+    .sub-heading {
+      margin: 16px 0 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .domain-groups {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .domain-group {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 12px 13px;
+      background: #fbfcfe;
+    }
+
+    .domain-group-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .domain-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 0;
+      font-size: 13.5px;
+    }
+
+    .rank-box {
+      width: 28px;
+      height: 24px;
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
+      text-align: center;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent);
+      background: #ffffff;
+    }
+
+    .domain-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 600;
+      color: var(--navy);
+      font-size: 13px;
+    }
+
+    .domain-free {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      flex-wrap: wrap;
+    }
+
+    /* Checklist & Memo */
+    .prep-box {
+      margin-top: 28px;
+      border: 2px solid var(--navy);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      background: var(--subtle);
+      break-inside: avoid;
+    }
+
+    .prep-title {
+      margin: 0 0 12px;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .memo-area {
+      width: 100%;
+      min-height: 84px;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      resize: vertical;
+    }
+
+    .doc-footer {
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Responsive */
+    @media (max-width: 720px) {
+      .doc-header,
+      .doc-body {
+        padding: 22px 18px;
+      }
+
+      .flow-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .option-grid-2,
+      .domain-groups {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Print / PDF optimization */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+
+      html,
+      body {
+        background: #ffffff;
+        font-size: 11.5px;
+        line-height: 1.55;
+      }
+
+      .toolbar {
+        display: none !important;
+      }
+
+      .sheet {
+        margin: 0;
+        max-width: none;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      .doc-header {
+        padding: 18px 22px 16px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .doc-title {
+        font-size: 20px;
+        margin-top: 12px;
+      }
+
+      .doc-subtitle {
+        font-size: 12px;
+      }
+
+      .doc-body {
+        padding: 16px 2px 10px;
+      }
+
+      .q-card,
+      .prep-box,
+      .flow-item {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .q-card {
+        margin-top: 14px;
+        padding: 13px 16px;
+      }
+
+      .option {
+        padding: 6px 9px;
+      }
+
+      .option-text {
+        font-size: 11.5px;
+      }
+
+      .option-sub {
+        font-size: 10.5px;
+      }
+
+      .flow-grid {
+        gap: 6px;
+      }
+
+      .domain-groups {
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="toolbar-note">
+      画面共有しながらチェック入力できます。「PDF保存・印刷」からそのまま配布用資料として出力可能です。
+    </div>
+    <div class="toolbar-actions">
+      <button type="button" class="btn btn-ghost" onclick="resetForm()">入力をクリア</button>
+      <button type="button" class="btn btn-primary" onclick="window.print()">PDF保存・印刷する</button>
+    </div>
+  </div>
+
+  <main class="sheet">
+    <header class="doc-header">
+      <div class="doc-header-top">
+        <div class="logo-badge">
+          <img src="data:image/png;base64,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" alt="合同会社ティーエム ロゴ" />
+        </div>
+        <div class="doc-date">お打ち合わせ日：2026年　　月　　日</div>
+      </div>
+      <h1 class="doc-title">合同会社ティーエム様<br />ホームページ公開に向けた お打ち合わせシート</h1>
+      <p class="doc-subtitle">
+        デモサイトをご確認いただきながら、正式公開に必要な項目を「選択式」ですり合わせるための資料です。<br />
+        いただいた内容をもとに制作を整え、<strong>完成後、速やかに公開できるよう進めてまいります。</strong>
+      </p>
+    </header>
+
+    <div class="doc-body">
+      <div class="intro-box">
+        <strong>進め方：</strong>難しい専門用語は使わず、<strong>当てはまる項目にチェック（〇）をつけていただくだけ</strong>で進みます。迷われる箇所は空欄のままで問題ありません。その場でご相談しながら一緒に決めましょう。
+      </div>
+
+      <!-- Flow -->
+      <section class="section-block">
+        <h2 class="section-heading">公開までの流れ（全5ステップ）</h2>
+        <div class="flow-grid">
+          <div class="flow-item is-current">
+            <span class="flow-num">STEP 1（本日）</span>
+            <div class="flow-title">方向性とルールの決定</div>
+            <div class="flow-desc">このシートで掲載方針やアドレスを決定</div>
+          </div>
+          <div class="flow-item">
+            <span class="flow-num">STEP 2</span>
+            <div class="flow-title">デザイン・文言の調整</div>
+            <div class="flow-desc">いただいたご要望をデモサイトへ反映</div>
+          </div>
+          <div class="flow-item">
+            <span class="flow-num">STEP 3</span>
+            <div class="flow-title">写真・実績のご用意</div>
+            <div class="flow-desc">実際の現場写真や施工事例をお預かり</div>
+          </div>
+          <div class="flow-item">
+            <span class="flow-num">STEP 4</span>
+            <div class="flow-title">公開設定・動作確認</div>
+            <div class="flow-desc">アドレス連携・スマホ表示・メール送信確認</div>
+          </div>
+          <div class="flow-item">
+            <span class="flow-num">STEP 5</span>
+            <div class="flow-title">完成後、速やかに公開</div>
+            <div class="flow-desc">本番公開・実績更新の方法をご案内</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Q1 -->
+      <section class="q-card">
+        <div class="q-header">
+          <span class="q-badge">Q1</span>
+          <h2 class="q-title">ホームページから一番増やしたいご相談はどれですか？<span class="q-rule">（複数選択可）</span></h2>
+        </div>
+        <div class="option-grid-2">
+          <label class="option">
+            <input type="checkbox" />
+            <span class="option-text">自治体・官公庁からのイベント企画・運営</span>
+          </label>
+          <label class="option">
+            <input type="checkbox" />
+            <span class="option-text">企業・団体の式典・神事・周年記念</span>
+          </label>
+          <label class="option">
+            <input type="checkbox" />
+            <span class="option-text">地域イベント・お祭り・フェス等の運営</span>
+          </label>
+          <label class="option">
+            <input type="checkbox" />
+            <span class="option-text">音響・照明オペレーションのみのご依頼</span>
+          </label>
+          <label class="option">
+            <input type="checkbox" />
+            <span class="option-text">テント・ステージ設営や備品レンタル</span>
+          </label>
+          <label class="option">
+            <input type="checkbox" />
+            <span class="option-text">看板・サイン・印刷物製作のご依頼</span>
+          </label>
+        </div>
+        <div class="option-list" style="margin-top: 8px;">
+          <label class="option">
+            <input type="checkbox" />
+            <span class="option-text">
+              その他：
+              <input type="text" class="inline-input" placeholder="ご自由にご記入ください" />
+            </span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Q2 -->
+      <section class="q-card">
+        <div class="q-header">
+          <span class="q-badge">Q2</span>
+          <h2 class="q-title">お問い合わせは「お電話」と「メール（フォーム）」のどちらをメインにしたいですか？<span class="q-rule">（1つ選択）</span></h2>
+        </div>
+        <div class="option-list">
+          <label class="option">
+            <input type="radio" name="q2" />
+            <span class="option-text">
+              <strong>お電話をメインにしたい</strong>
+              <span class="option-sub">電話番号を大きく目立たせ、スマホからワンタップで発信しやすくします</span>
+            </span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q2" />
+            <span class="option-text">
+              <strong>メール（お問い合わせフォーム）をメインにしたい</strong>
+              <span class="option-sub">24時間いつでも受付でき、案件内容を整理した状態で受け取れるようにします</span>
+            </span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q2" />
+            <span class="option-text">
+              <strong>電話とメールの両方をバランスよく見せたい</strong>
+              <span class="option-sub">お急ぎはお電話、見積もり相談はフォームと使い分けられる構成にします</span>
+            </span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Q3 -->
+      <section class="q-card">
+        <div class="q-header">
+          <span class="q-badge">Q3</span>
+          <h2 class="q-title">デモサイトをご覧になった印象を教えてください<span class="q-rule">（複数選択可）</span></h2>
+        </div>
+        <div class="option-grid-2">
+          <label class="option">
+            <input type="checkbox" />
+            <span class="option-text">白×濃紺の洗練された雰囲気は、このままOK</span>
+          </label>
+          <label class="option">
+            <input type="checkbox" />
+            <span class="option-text">もう少し明るい／華やかな印象にしたい</span>
+          </label>
+          <label class="option">
+            <input type="checkbox" />
+            <span class="option-text">オープニングや光彩の動きはこのままでOK</span>
+          </label>
+          <label class="option">
+            <input type="checkbox" />
+            <span class="option-text">動き・アニメーションはもう少し控えめにしたい</span>
+          </label>
+          <label class="option">
+            <input type="checkbox" />
+            <span class="option-text">文字のサイズをもう少し大きくしたい</span>
+          </label>
+          <label class="option">
+            <input type="checkbox" />
+            <span class="option-text">
+              その他：
+              <input type="text" class="inline-input" style="min-width: 130px;" placeholder="気になった点" />
+            </span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Q4 -->
+      <section class="q-card">
+        <div class="q-header">
+          <span class="q-badge">Q4</span>
+          <h2 class="q-title">ホームページのアドレス（ドメイン）を選びましょう</h2>
+        </div>
+
+        <div class="sub-heading">① アドレス末尾（種類）のご希望<span class="q-rule">（1つ選択）</span></div>
+        <div class="option-list">
+          <label class="option">
+            <input type="radio" name="q4-tld" />
+            <span class="option-text">
+              <strong>.co.jp（おすすめ・信頼感重視）</strong>
+              <span class="option-sub">日本の登記法人（合同会社も対象）しか取得できないアドレス。自治体・企業からの信頼度が高い</span>
+            </span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q4-tld" />
+            <span class="option-text">
+              <strong>.jp（バランス重視）</strong>
+              <span class="option-sub">日本の会社と分かりやすく、短くて名刺にも載せやすい</span>
+            </span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q4-tld" />
+            <span class="option-text">
+              <strong>.com（コスト重視）</strong>
+              <span class="option-sub">定番のアドレスで、年間の維持費が一番リーズナブル</span>
+            </span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q4-tld" />
+            <span class="option-text">
+              すでに取得済みのアドレスがある：
+              <input type="text" class="inline-input" placeholder="例：tm-akita.jp" />
+            </span>
+          </label>
+        </div>
+
+        <div class="sub-heading">② アドレス名の候補（第1〜第3希望に「1・2・3」をご記入ください）</div>
+        <p class="q-note">※空き状況を確認のうえ、取得可能なもので確定いたします。</p>
+
+        <div class="domain-groups">
+          <div class="domain-group">
+            <div class="domain-group-title">地域＋社名（地元密着）</div>
+            <div class="domain-row">
+              <input type="text" maxlength="2" class="rank-box" aria-label="tm-akita 希望順位" />
+              <span class="domain-code">tm-akita</span>
+            </div>
+            <div class="domain-row">
+              <input type="text" maxlength="2" class="rank-box" aria-label="akita-tm 希望順位" />
+              <span class="domain-code">akita-tm</span>
+            </div>
+          </div>
+
+          <div class="domain-group">
+            <div class="domain-group-title">事業＋社名（業種が明快）</div>
+            <div class="domain-row">
+              <input type="text" maxlength="2" class="rank-box" aria-label="tm-event 希望順位" />
+              <span class="domain-code">tm-event</span>
+            </div>
+            <div class="domain-row">
+              <input type="text" maxlength="2" class="rank-box" aria-label="tm-events 希望順位" />
+              <span class="domain-code">tm-events</span>
+            </div>
+            <div class="domain-row">
+              <input type="text" maxlength="2" class="rank-box" aria-label="tm-stage 希望順位" />
+              <span class="domain-code">tm-stage</span>
+            </div>
+          </div>
+
+          <div class="domain-group">
+            <div class="domain-group-title">ロゴ・社名寄り（スマート）</div>
+            <div class="domain-row">
+              <input type="text" maxlength="2" class="rank-box" aria-label="tm-management 希望順位" />
+              <span class="domain-code">tm-management</span>
+            </div>
+            <div class="domain-row">
+              <input type="text" maxlength="2" class="rank-box" aria-label="tm-total 希望順位" />
+              <span class="domain-code">tm-total</span>
+            </div>
+            <div class="domain-row">
+              <input type="text" maxlength="2" class="rank-box" aria-label="tm-llc 希望順位" />
+              <span class="domain-code">tm-llc</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="domain-free">
+          <span>その他ご希望の文字列：</span>
+          <input type="text" class="inline-input" style="min-width: 240px;" placeholder="例：〇〇-tm など" />
+        </div>
+      </section>
+
+      <!-- Q5 -->
+      <section class="q-card">
+        <div class="q-header">
+          <span class="q-badge">Q5</span>
+          <h2 class="q-title">お問い合わせメールの受け取り先はどうしますか？<span class="q-rule">（1つ選択）</span></h2>
+        </div>
+        <div class="option-list">
+          <label class="option">
+            <input type="radio" name="q5" />
+            <span class="option-text">
+              <strong>現在のメールアドレス（gtm.tamura@gmail.com）のまま使う</strong>
+              <span class="option-sub">追加費用0円で管理が一番かんたんです。後から独自メールへ切り替えることも可能です</span>
+            </span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q5" />
+            <span class="option-text">
+              <strong>新しいアドレス専用のメールを作る（例：info@選んだアドレス）</strong>
+              <span class="option-sub">名刺にも載せやすく信頼感が上がります（月額数百円〜1,000円ほどで作成可能）</span>
+            </span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q5" />
+            <span class="option-text">
+              <strong>まずは今のメールで公開し、必要になったら後から検討したい</strong>
+            </span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Q6 -->
+      <section class="q-card">
+        <div class="q-header">
+          <span class="q-badge">Q6</span>
+          <h2 class="q-title">「施工実績」の更新方法はどれが合っていますか？<span class="q-rule">（1つ選択）</span></h2>
+        </div>
+        <p class="q-note">※スマホやパソコンから、ブログ感覚で写真と文章を追加できる仕組みをご用意しています。</p>
+        <div class="option-list">
+          <label class="option">
+            <input type="radio" name="q6" />
+            <span class="option-text">
+              <strong>ご自身でかんたんに更新したい</strong>
+              <span class="option-sub">管理画面の操作方法をわかりやすくご案内します</span>
+            </span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q6" />
+            <span class="option-text">
+              <strong>写真とメモを送るので、更新をお任せしたい</strong>
+              <span class="option-sub">LINEやメールでお送りいただいた素材をこちらで反映します</span>
+            </span>
+          </label>
+          <label class="option">
+            <input type="radio" name="q6" />
+            <span class="option-text">
+              <strong>基本はお任せしつつ、自分でも更新できる状態にしておきたい</strong>
+            </span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Q7 -->
+      <section class="q-card">
+        <div class="q-header">
+          <span class="q-badge">Q7</span>
+          <h2 class="q-title">会社案内に追加・変更したい情報はありますか？<span class="q-rule">（複数選択可）</span></h2>
+        </div>
+        <p class="q-note">現在デモには「会社名・所在地・代表電話・直通携帯・メール・対応エリア」を掲載しています。</p>
+        <div class="option-list">
+          <label class="option">
+            <input type="checkbox" />
+            <span class="option-text">
+              代表者名を載せたい（お名前：
+              <input type="text" class="inline-input" style="min-width: 160px;" placeholder="代表社員 〇〇 〇〇" />
+              ）
+            </span>
+          </label>
+          <label class="option">
+            <input type="checkbox" />
+            <span class="option-text">
+              営業時間・定休日を載せたい（例：
+              <input type="text" class="inline-input" style="min-width: 180px;" placeholder="平日 9:00〜18:00 等" />
+              ）
+            </span>
+          </label>
+          <label class="option">
+            <input type="checkbox" />
+            <span class="option-text">設立年・沿革などを載せたい</span>
+          </label>
+          <label class="option">
+            <input type="checkbox" />
+            <span class="option-text">直通携帯（090-2604-9038）はホームページ上では非公開にしたい</span>
+          </label>
+          <label class="option">
+            <input type="checkbox" />
+            <span class="option-text">今の掲載内容のままで問題ない</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Preparation Checklist -->
+      <section class="prep-box">
+        <h2 class="prep-title">公開までにご用意いただきたいもの（チェックリスト）</h2>
+        <div class="option-list">
+          <label class="option" style="background: #ffffff;">
+            <input type="checkbox" />
+            <span class="option-text">
+              <strong>実際の現場写真・施工実績（まずは3〜6件ほど）</strong>
+              <span class="option-sub">催事名（または「〇〇市 周年記念式典」などの一般表記）、時期、エリア、簡単な内容 ※企業名・人物の掲載許可もご確認ください</span>
+            </span>
+          </label>
+          <label class="option" style="background: #ffffff;">
+            <input type="checkbox" />
+            <span class="option-text">
+              <strong>ロゴデータの使用確認</strong>
+              <span class="option-sub">お預かり済みのロゴデータをそのまま本番に使用して問題ないか</span>
+            </span>
+          </label>
+          <label class="option" style="background: #ffffff;">
+            <input type="checkbox" />
+            <span class="option-text">
+              <strong>会社情報の最終確認</strong>
+              <span class="option-sub">住所（秋田市八橋大畑2-8-3）・電話番号・メールアドレスに誤りがないか</span>
+            </span>
+          </label>
+        </div>
+
+        <div class="sub-heading" style="margin-top: 16px;">お打ち合わせメモ・ご要望</div>
+        <textarea class="memo-area" placeholder="その他、ご希望や確認事項があればご記入ください"></textarea>
+      </section>
+
+      <footer class="doc-footer">
+        <span>合同会社ティーエム様 ホームページ制作お打ち合わせ資料</span>
+        <span>※内容確定・素材受領後、速やかに公開手続きを進めます</span>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    function resetForm() {
+      document.querySelectorAll('input[type="checkbox"], input[type="radio"]').forEach((el) => {
+        el.checked = false;
+      });
+      document.querySelectorAll('input[type="text"], textarea').forEach((el) => {
+        el.value = "";
+      });
+    }
+  </script>
+</body>
+</html>
